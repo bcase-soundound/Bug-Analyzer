@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jira-bug-analyzer"
+version = "1.0.0"
+description = "Jira Bug Analytics Tool — query, analyze, and assess bug impact across product versions"
+requires-python = ">=3.10"
+dependencies = [
+    "jira>=3.8",
+    "rich>=13.0",
+    "click>=8.1",
+    "python-dateutil>=2.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov"]
+
+[project.scripts]
+bug-analyzer = "bug_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bug_analyzer*"]
